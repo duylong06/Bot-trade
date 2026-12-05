@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<title>Biểu đồ OKX</title>
+<title>Top 70 OKX</title>
 <script>
 // Gỡ service worker của bản cũ nếu máy còn giữ.
 if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations()
@@ -19,7 +19,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations()
 :root{
   --ink:#0E1318; --panel:#161D25; --panel2:#1D262F; --line:#26313C;
   --text:#E3E8ED; --dim:#8B96A3; --faint:#5C6773;
-  --long:#2FBE8C; --short:#E45A50; --mark:#E5A03C; --mine:#4AA8FF; --bot:#C08CFF; --r:10px;
+  --long:#2FBE8C; --short:#E45A50; --mark:#E5A03C; --r:10px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%}
@@ -27,34 +27,19 @@ body{background:var(--ink);color:var(--text);
   font:400 15px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
   font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
 header{position:sticky;top:0;z-index:20;background:rgba(14,19,24,.94);backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 12px) 16px 0}
+  border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 12px) 16px 12px}
 h1{margin:0 0 2px;font-size:17px;font-weight:600;letter-spacing:-.2px}
-.sub{margin:0 0 10px;font-size:12.5px;color:var(--faint)}
-nav{display:flex;gap:4px}
-nav button{flex:1;background:none;border:0;border-bottom:2px solid transparent;color:var(--dim);
-  font:500 13.5px/1 inherit;padding:11px 2px 10px;cursor:pointer}
-nav button[aria-selected=true]{color:var(--text);border-bottom-color:var(--mark)}
-main{padding:16px 16px calc(40px + env(safe-area-inset-bottom));max-width:680px;margin:0 auto}
-section[hidden]{display:none}
+.sub{margin:0;font-size:12.5px;color:var(--faint)}
+main{padding:14px 16px calc(40px + env(safe-area-inset-bottom));max-width:680px;margin:0 auto}
 button.act{background:var(--mark);border:0;color:#1A1206;font:600 15px/1 inherit;padding:12px 18px;
   border-radius:var(--r);cursor:pointer;white-space:nowrap}
 button.act:disabled{opacity:.45}
 button.ghost{background:var(--panel);border:1px solid var(--line);color:var(--text);font:500 14px/1 inherit;
   padding:11px 14px;border-radius:var(--r);cursor:pointer}
 .note{font-size:13px;color:var(--faint);line-height:1.6;margin:14px 0 0}
-.warn{background:#241A0E;border-left:2px solid var(--mark);padding:11px 13px;font-size:13.5px;
-  color:#E8CBA0;margin:12px 0;line-height:1.55;border-radius:0 6px 6px 0}
 .err{background:#2A1614;border-left:2px solid var(--short);padding:11px 13px;font-size:13.5px;
-  color:#F0B5B0;margin:12px 0;line-height:1.55;border-radius:0 6px 6px 0}
-.empty{text-align:center;padding:44px 20px;color:var(--faint);font-size:14px;line-height:1.7}
+  color:#F0B5B0;margin:12px 0;line-height:1.55;border-radius:0 6px 6px 0;display:block}
 h3{font-size:12.5px;font-weight:600;color:var(--dim);margin:18px 0 8px;letter-spacing:.2px}
-h3:first-child{margin-top:0}
-.fld{margin-bottom:14px}
-.fld label{display:block;font-size:13px;color:var(--dim);margin-bottom:6px}
-.fld small{display:block;font-size:12px;color:var(--faint);margin-top:5px;line-height:1.5}
-input,select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:var(--r);
-  padding:11px 12px;font:400 15px/1 inherit;width:100%;appearance:none}
-input:focus,select:focus{outline:2px solid var(--mark);outline-offset:-1px}
 
 /* ---- danh sách coin ---- */
 .tp-r{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line);cursor:pointer}
@@ -79,11 +64,11 @@ input:focus,select:focus{outline:2px solid var(--mark);outline-offset:-1px}
 .cv-px{margin-left:auto;text-align:right;line-height:1.25}
 .cv-px b{display:block;font-size:15px;font-weight:600}
 .cv-px i{font-style:normal;font-size:11.5px}
-.cv-bar{display:flex;gap:4px;padding:7px 10px;border-bottom:1px solid var(--line);
-  overflow-x:auto;flex:0 0 auto;scrollbar-width:none}
+.cv-bar{display:flex;gap:4px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);overflow-x:auto;flex:0 0 auto;scrollbar-width:none}
 .cv-bar::-webkit-scrollbar{display:none}
 .cv-bar button{background:var(--panel);border:1px solid var(--line);color:var(--dim);
-  font:500 12.5px/1 inherit;padding:8px 11px;border-radius:7px;cursor:pointer;white-space:nowrap}
+  font:500 13px/1 inherit;padding:10px 14px;border-radius:7px;cursor:pointer;white-space:nowrap}
 .cv-bar button[aria-pressed=true]{background:var(--panel2);color:var(--text);border-color:#3A4855}
 .cv-bar button.hot{color:var(--mark);border-color:#5A4A28}
 .cv-bar .sp{width:1px;background:var(--line);margin:2px 4px;flex:0 0 1px}
@@ -94,39 +79,15 @@ input:focus,select:focus{outline:2px solid var(--mark);outline-offset:-1px}
 .cv-err{position:absolute;inset:0;z-index:70;background:rgba(14,19,24,.93);display:flex;
   flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
 .cv-err[hidden]{display:none}
-.cv-err p{margin:0;font-size:14px;color:var(--dim);line-height:1.6;max-width:300px}
-.cv-foot{flex:0 0 auto;border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));
-  font-size:12.5px;color:var(--dim);display:flex;align-items:center;gap:10px;min-height:44px}
-.cv-foot .act,.cv-foot .ghost{padding:9px 13px;font-size:13.5px}
-.cv-hint{flex:1;line-height:1.4}
+.cv-err p{margin:0;font-size:14px;color:var(--dim);line-height:1.6;max-width:300px;white-space:pre-wrap}
 
-/* ---- tấm lưu mốc ---- */
-#sheet,#phan{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:none;align-items:flex-end}
-#sheet.on,#phan.on{display:flex}
-.sh{background:var(--panel);width:100%;border-radius:16px 16px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));
-  max-height:86vh;overflow:auto}
-.sh h2{margin:0 0 4px;font-size:16px;font-weight:600}
-.sh p{margin:0 0 14px;font-size:13px;color:var(--faint);line-height:1.55}
-.seg2{display:flex;gap:6px;margin-bottom:14px}
-.seg2 button{flex:1;background:var(--panel2);border:1px solid var(--line);color:var(--dim);
-  font:500 13.5px/1.3 inherit;padding:11px 8px;border-radius:8px;cursor:pointer}
-.seg2 button[aria-pressed=true]{background:#2A3542;color:var(--text);border-color:#44525F}
-
-/* ---- thẻ mốc / kèo bot ---- */
-.mk{border:1px solid var(--line);border-radius:var(--r);padding:12px 13px;margin-bottom:10px;background:var(--panel)}
-.mk-h{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
-.mk-h .sy{font-size:15.5px;font-weight:600}
-.mk-h .tf{font-size:11.5px;color:var(--faint)}
-.mk-h .st{margin-left:auto;font-size:11px;font-weight:600;padding:3px 8px;border-radius:20px}
-.st.on{background:#12362A;color:#63D6AC}
-.st.wait{background:#3A2E12;color:#E5BC6B}
-.st.done{background:#242C35;color:#96A2AE}
-.mk-b{font-size:13px;color:#C9D2DA;line-height:1.6}
-.mk-f{display:flex;gap:8px;margin-top:11px}
-.mk-f button{font-size:13px;padding:8px 12px}
-.lk{background:none;border:0;color:var(--mark);font:500 13px/1 inherit;cursor:pointer;padding:8px 0}
-
-/* ---- tấm phân tích đa khung ---- */
+/* ---- tấm phân tích ---- */
+#phan{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:none;align-items:flex-end}
+#phan.on{display:flex}
+.sh{background:var(--panel);width:100%;border-radius:16px 16px 0 0;
+  padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto}
+.sh-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sh-h h2{margin:0;flex:1;font-size:16px;font-weight:600}
 .tp-tb{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0 10px}
 .tp-tb th{text-align:right;font-weight:500;color:var(--dim);font-size:11.5px;text-transform:uppercase;
   letter-spacing:.3px;padding:4px 6px;border-bottom:1px solid var(--line)}
@@ -140,67 +101,22 @@ input:focus,select:focus{outline:2px solid var(--mark);outline-offset:-1px}
   border-bottom:1px solid #161d26}
 .tp-lv:last-child{border-bottom:0}
 .tp-lv span:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.sh-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.sh-h h2{margin:0;flex:1}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Biểu đồ OKX</h1>
-  <p class="sub" id="sub">Kẻ đường, bot canh giúp</p>
-  <nav role="tablist">
-    <button role="tab" aria-selected="true" data-t="top">Biểu đồ</button>
-    <button role="tab" aria-selected="false" data-t="bot">Bot vẽ</button>
-    <button role="tab" aria-selected="false" data-t="moc">Mốc của tôi</button>
-    <button role="tab" aria-selected="false" data-t="cfg">Cài đặt</button>
-  </nav>
+  <h1>Top 70 OKX</h1>
+  <p class="sub" id="sub">Giá chạy liên tục, chạm vào để xem biểu đồ</p>
 </header>
 
 <main>
-  <!-- ---------- danh sách coin ---------- -->
-  <section id="top">
-    <div style="display:flex;gap:8px;margin-bottom:12px">
-      <button class="act" id="tpGo">Tải danh sách</button>
-      <button class="ghost" id="tpN">70 đồng</button>
-    </div>
-    <p class="note" id="tpStat" style="margin:0 0 10px"></p>
-    <div id="tpList"></div>
-  </section>
-
-  <!-- ---------- kèo bot tự vẽ ---------- -->
-  <section id="bot" hidden>
-    <p class="note" id="botStat" style="margin:0 0 12px"></p>
-    <div id="botList"></div>
-  </section>
-
-  <!-- ---------- mốc của tôi ---------- -->
-  <section id="moc" hidden>
-    <p class="note" id="mocStat" style="margin:0 0 12px"></p>
-    <div id="mocList"></div>
-  </section>
-
-  <!-- ---------- cài đặt ---------- -->
-  <section id="cfg" hidden>
-    <h3>Thông báo</h3>
-    <div class="fld">
-      <label for="topic">Hộp thư giữa app và bot</label>
-      <input id="topic" type="text" autocapitalize="off" autocorrect="off" spellcheck="false">
-      <small>App gửi mốc bạn kẻ vào hộp thư này, bot rút ra mỗi lượt quét. Đổi thì phải đổi cả biến
-        <b>NTFY_TOPIC</b> bên GitHub, không thì bot đọc hộp thư cũ.</small>
-    </div>
-    <button class="ghost" id="save">Lưu</button>
-    <p class="note" id="saved"></p>
-
-    <h3>Dữ liệu</h3>
-    <p class="note" style="margin-top:0">
-      Giá và nến lấy từ OKX. Mọi tính toán chạy trên máy bạn. Trang này đóng thì không tự báo được —
-      việc canh mốc do bot chạy trên GitHub làm.
-    </p>
-    <p class="note">
-      Biểu đồ dùng thư viện mã nguồn mở Lightweight Charts của TradingView.
-    </p>
-  </section>
+  <div style="display:flex;gap:8px;margin-bottom:12px">
+    <button class="act" id="tpGo">Tải danh sách</button>
+    <button class="ghost" id="tpN">70 đồng</button>
+  </div>
+  <p class="note" id="tpStat" style="margin:0 0 10px"></p>
+  <div id="tpList"></div>
 </main>
 
 <!-- ---------- màn biểu đồ toàn trang ---------- -->
@@ -210,7 +126,6 @@ input:focus,select:focus{outline:2px solid var(--mark);outline-offset:-1px}
     <span class="cv-ttl" id="cvTtl">—</span>
     <span class="cv-px" id="cvPx"><b>—</b><i></i></span>
   </div>
-  <div class="cv-bar" id="cvTf"></div>
   <div id="chart">
     <div class="cv-leg" id="cvLeg"></div>
     <div class="cv-err" id="cvErr" hidden>
@@ -218,13 +133,7 @@ input:focus,select:focus{outline:2px solid var(--mark);outline-offset:-1px}
       <button class="act" id="cvRetry">Thử lại</button>
     </div>
   </div>
-  <div class="cv-foot">
-    <span class="cv-hint" id="cvHint"></span>
-    <button class="ghost" id="cvCancel" hidden>Huỷ</button>
-    <button class="ghost" id="cvRedo" hidden>Vẽ lại</button>
-    <button class="act" id="cvDone" hidden>Xong</button>
-    <button class="act" id="cvDraw">Kẻ đường</button>
-  </div>
+  <div class="cv-bar" id="cvTf"></div>
 </div>
 
 <!-- ---------- tấm phân tích đa khung ---------- -->
@@ -238,32 +147,7 @@ input:focus,select:focus{outline:2px solid var(--mark);outline-offset:-1px}
   </div>
 </div>
 
-<!-- ---------- tấm lưu mốc ---------- -->
-<div id="sheet">
-  <div class="sh">
-    <h2>Đặt mốc báo</h2>
-    <p id="shInfo"></p>
-    <div class="fld"><label>Báo khi giá đi về phía nào</label>
-      <div class="seg2" id="shDir">
-        <button data-v="down" aria-pressed="true">Phá <b>xuống</b> dưới đường</button>
-        <button data-v="up" aria-pressed="false">Phá <b>lên</b> trên đường</button>
-      </div>
-    </div>
-    <div class="fld"><label>Lúc nào thì báo</label>
-      <div class="seg2" id="shMode">
-        <button data-v="close" aria-pressed="true">Nến M30 <b>đóng</b> ngoài đường</button>
-        <button data-v="touch" aria-pressed="false">Giá <b>chạm</b> đường</button>
-      </div>
-      <small id="shNote" style="color:var(--faint);font-size:12px;display:block;margin-top:2px"></small>
-    </div>
-    <div style="display:flex;gap:8px">
-      <button class="act" id="shSave" style="flex:1">Lưu mốc</button>
-      <button class="ghost" id="shDrop">Bỏ</button>
-    </div>
-  </div>
-</div>
-
-<script src="vendor/lightweight-charts.js?v=202611260406"></script>
-<script type="module" src="app/main.js?v=202611260406"></script>
+<script src="vendor/lightweight-charts.js?v=202612051904"></script>
+<script type="module" src="app/main.js?v=202612051904"></script>
 </body>
 </html>

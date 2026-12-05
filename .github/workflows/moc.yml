@@ -7,7 +7,9 @@
 #
 # Mỗi job đẩy ra MỘT nhánh riêng (Kèo Pro → data, bot này → moc-data). Cùng một nhánh
 # thì hai bên ép đẩy đè lên nhau, mất file của nhau.
-name: Mốc — canh đường bạn kẻ
+# TẠM NGHỈ từ 06/12/2026: app đã bỏ phần kẻ mốc và thông báo, nên bot này không còn
+# việc. Giữ lại code, chỉ gỡ lịch — muốn chạy lại thì bấm tay trong tab Actions.
+name: Mốc — canh đường bạn kẻ (đã nghỉ)
 
 on:
   workflow_dispatch:
@@ -17,13 +19,6 @@ on:
         type: choice
         options: [loop, scan, test-push, dry-run]
         default: loop
-  # Đẩy code mới thì bot khởi động lại ngay, không phải đợi lịch.
-  push:
-    branches: [main]
-    paths: ['bot/**', 'core/**', '.github/workflows/moc.yml']
-
-  schedule:
-    - cron: '*/15 * * * *'
 
 concurrency:
   group: moc

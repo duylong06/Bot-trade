@@ -34,7 +34,7 @@ say(!truoc.coNen,'đã ép ra chỗ không có nến');
 await page.waitForTimeout(1400);
 const sau=await page.evaluate(()=>({coNen:window.__cv.coNen(),pos:+window.__cv.chart.timeScale().scrollPosition().toFixed(1)}));
 say(sau.coNen,`app tự kéo về, vị trí ${sau.pos}`);
-say((await page.locator('#cvHint').textContent()).includes('kéo về'),'có báo cho người dùng biết');
+say(await page.evaluate(()=>document.querySelector('#cvLeg').dataset.chua==='1'),'app có ghi nhận là đã tự chữa');
 
 console.log('2. Nút Về nến');
 await page.evaluate(()=>window.__cv.chart.timeScale().setVisibleLogicalRange({from:-900,to:-840}));
