@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E1318">
+<title>Mổ xẻ kèo short BTC</title>
+<style>
+:root{
+  --ink:#0E1318; --panel:#161D25; --panel2:#1D262F; --line:#26313C;
+  --text:#E3E8ED; --dim:#8B96A3; --faint:#5C6773;
+  --long:#2FBE8C; --short:#E45A50; --mark:#E5A03C; --ke:#C77DD6; --r:10px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--ink);color:var(--text);
+  font:400 15px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
+  padding:0 0 calc(40px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:20;background:rgba(14,19,24,.95);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 12px) 16px 12px}
+h1{margin:0 0 2px;font-size:17px;font-weight:600;letter-spacing:-.2px}
+.sub{margin:0;font-size:12.5px;color:var(--faint)}
+main{padding:16px;max-width:680px;margin:0 auto}
+h2{font-size:12.5px;font-weight:600;color:var(--dim);margin:26px 0 9px;
+  letter-spacing:.4px;text-transform:uppercase}
+h2:first-child{margin-top:0}
+p{margin:0 0 11px}
+.note{font-size:13px;color:var(--faint);line-height:1.65}
+b.n{font-variant-numeric:tabular-nums;font-weight:600}
+.key{background:var(--panel);border-left:2px solid var(--mark);border-radius:0 var(--r) var(--r) 0;
+  padding:13px 15px;margin:0 0 14px}
+.key p{margin:0;font-size:14.5px;line-height:1.6}
+.key p + p{margin-top:9px}
+canvas{width:100%;height:auto;display:block;border-radius:var(--r);background:var(--panel)}
+#st{margin-top:8px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:var(--faint);margin:9px 0 0}
+.leg i{font-style:normal;display:inline-flex;align-items:center;gap:5px}
+.leg s{text-decoration:none;width:13px;height:2px;border-radius:1px;display:inline-block}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:2px 0 10px}
+th{text-align:right;font-weight:500;color:var(--dim);font-size:11px;text-transform:uppercase;
+  letter-spacing:.3px;padding:5px 5px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+td{text-align:right;padding:7px 5px;border-bottom:1px solid #161d26;white-space:nowrap}
+td:first-child{text-align:left;color:var(--dim);white-space:normal}
+.t1 td{white-space:normal}
+.t1 td:nth-child(2){color:var(--text)}
+.good{color:var(--long)} .bad{color:var(--short)} .mid{color:var(--mark)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+ol{margin:0 0 12px;padding-left:20px}
+ol li{margin-bottom:11px}
+ol li b{color:var(--text)}
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.3px;text-transform:uppercase;
+  padding:2px 7px;border-radius:4px;background:var(--panel2);color:var(--dim);margin-left:6px}
+.err{background:#2A1614;border-left:2px solid var(--short);padding:12px 14px;font-size:13.5px;
+  color:#F0B5B0;border-radius:0 6px 6px 0;margin:0 0 14px;line-height:1.6}
+footer{border-top:1px solid var(--line);margin-top:28px;padding-top:16px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Mổ xẻ kèo short BTC</h1>
+  <p class="sub" id="sub">Đang tải nến H4 từ OKX…</p>
+</header>
+
+<main>
+
+<h2>Câu trả lời ngắn</h2>
+<div class="key">
+  <p><b>Họ không biết giá sẽ lên.</b> Bài ngày 9/12 hỏi thẳng người xem “lên trước hay xuống trước?”.
+     Họ kẻ sẵn <b>cả hai đường</b> rồi đặt lệnh chờ bán ở đường trên. Giá chọn đi lên, lệnh khớp.</p>
+  <p>Nếu giá đi xuống trước thì lệnh đó <b>không bao giờ khớp</b> — và sẽ không có tấm ảnh nào để đăng.
+     Đây là lệnh chờ ở một mức đã kẻ, không phải một lời tiên đoán.</p>
+</div>
+
+<h2>Bằng chứng: các con số trùng nhau</h2>
+<div class="scroll"><table class="t1">
+  <thead><tr><th>Mức trên biểu đồ 9/12</th><th>Dùng làm gì</th><th>Lệch</th></tr></thead>
+  <tbody>
+    <tr><td><b class="n">50.587,41</b> — đường trên</td><td>vào lệnh short <b class="n">50.568</b></td><td class="good">19 điểm</td></tr>
+    <tr><td><b class="n">45.132,57</b> — đường dưới</td><td>“biên dưới <b>45k1x</b>”</td><td class="good">trùng</td></tr>
+    <tr><td><b class="n">47.453,33</b> — nhãn vàng</td><td>chính là EMA 200, máy tự tính</td><td id="e200gap">—</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="3" class="note" style="border:0;padding-top:9px">
+    Cột lệch của hàng cuối là khoảng cách giữa con số in trên ảnh 9/12 và EMA 200 đo được hôm nay.
+  </td></tr></tfoot>
+</table></div>
+<p class="note">Hai mức họ kẻ bằng tay đều có <b>hai chữ số thập phân</b>. Người ta không kẻ tay ra số lẻ
+như vậy — số lẻ kiểu này sinh ra từ công cụ tự tính: Fibonacci, hoặc một đường nối hai đỉnh/đáy thật.
+Bảng đo bên dưới kiểm tra xem là cái nào.</p>
+
+<h2>Nến H4 thật, ngay lúc này</h2>
+<canvas id="gia"></canvas>
+<canvas id="st"></canvas>
+<div class="leg">
+  <i><s style="background:#E5A03C"></s>EMA 200</i>
+  <i><s style="background:#4FB8D6"></s>EMA 21</i>
+  <i><s style="background:#C77DD6"></s>mức họ kẻ</i>
+  <i><s style="background:#E45A50"></s>giá vào lệnh 50.568</i>
+  <i><s style="background:#E8C44A"></s>Stoch 32·13·5</i>
+  <i><s style="background:#E45A50"></s>Stoch 10·5·5</i>
+</div>
+<p class="note" id="ghi" style="margin-top:10px"></p>
+
+<h2>Đo xem mỗi mức đứng trên cái gì</h2>
+<div class="scroll"><table id="dobang">
+  <thead><tr><th>Mức</th><th>Số lần chạm</th><th>Đỉnh/đáy gần nhất</th><th>Trùng Fib</th></tr></thead>
+  <tbody><tr><td colspan="4" class="note">Đang đo…</td></tr></tbody>
+</table></div>
+<p class="note" id="fibmo"></p>
+
+<h2>Ba cách tạo ra mức như vậy</h2>
+<ol>
+  <li><b>Fibonacci hồi quy.</b> Kéo công cụ Fib từ đỉnh trước cú sập xuống đáy, rồi bán ở mức
+      50% hoặc 61,8% khi giá hồi lên. Công cụ tự in ra số lẻ hai chữ số thập phân. Bảng trên cho biết
+      mức của họ có rơi đúng tỷ lệ Fib nào không.</li>
+  <li><b>Vùng cung — cầu.</b> Hai đường trên chỉ cách nhau khoảng 1.100 điểm (2,2%), gần nhau tới mức
+      hợp lý hơn nếu hiểu là <b>một dải</b> chứ không phải hai mức rời: thân của cụm nến ngay trước cú
+      đổ. Bán khi giá quay về dải đó. Đường 45.132 đứng một mình bên dưới là vùng cầu.</li>
+  <li><b>Đỉnh đáy cũ.</b> Đơn giản nhất: giá từng quay đầu tại đó vài lần nên kẻ một đường ngang.
+      Cột “số lần chạm” đo đúng điều này — chạm càng nhiều thì càng là cấu trúc thật.</li>
+</ol>
+<p class="note">Chỉ nhìn ảnh chụp thì <b>không thể biết chắc</b> họ dùng cái nào. Nhưng cả ba đều cho ra
+cùng một kế hoạch: bán mép trên, mua lại mép dưới, và điều đó <b>không cần đoán hướng</b>.</p>
+
+<h2>Vì sao đích là 45k chứ không phải thấp hơn</h2>
+<p>Vì dưới 45.132 còn <b class="n">41.541</b> — đáy cú sập ngày 4–5/12. Chốt lời <b>trước</b> đáy cũ
+là chuyện thường: đáy cũ là chỗ người mua nằm chờ đông nhất. Còn nếu giá <b>đóng cửa thủng</b> 45.132
+thì kịch bản dài hạn 33k–38k của họ mới bắt đầu có chuyện, và lúc đó mới tính tiếp.</p>
+
+<h2>Theo luật của bạn thì vào ở đâu</h2>
+<p class="note">Cách của họ là <b>bán ngược tại mức</b> — đặt lệnh chờ, giá chạm thì khớp.
+Cách của bạn là <b>đợi nến đóng cửa vượt mức</b>. Hai cách ngược nhau, dùng chung một bộ đường.
+Trên bộ đường này, luật của bạn sẽ là: nến H4 <b>đỏ, đóng cửa dưới 45.132</b> mới tính là phá —
+râu chọc xuống không tính; rồi lần báo thứ hai khi giá quay lên retest 45.132 từ dưới.
+Nếu lúc chạm 45.132 mà Stoch vàng đã dưới 20 thì đó là chỗ dễ nảy ngược nhất, đừng đuổi.</p>
+
+<footer>
+  <p class="note">Trang này đọc nến H4 BTC-USDT-SWAP thẳng từ OKX trên máy bạn, không có máy chủ nào
+  ở giữa. Mức họ kẻ được nhập tay từ ảnh chụp ngày 9/12. Đây là phân tích cấu trúc một kèo của người
+  khác — tôi không biết họ thật sự nghĩ gì, và đây không phải lời khuyên đầu tư.</p>
+</footer>
+
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+/* ----- mức đọc từ ảnh chụp H4 ngày 9/12 ----- */
+const KE=[
+  {g:50587.41,ten:'50.587,41'},
+  {g:49486.49,ten:'49.486,49'},
+  {g:45132.57,ten:'45.132,57'}
+];
+const VAO=50568, E200NHAN=47453.33;
+
+/* ----- chỉ báo ----- */
+const ema=(a,n)=>{const k=2/(n+1),o=[];let p=a[0];for(let i=0;i<a.length;i++){p=i?a[i]*k+p*(1-k):a[0];o.push(p);}return o;};
+const sma=(a,n)=>a.map((_,i)=>i<n-1?NaN:a.slice(i-n+1,i+1).reduce((x,y)=>x+y,0)/n);
+function stoch(k,len,kSm,dSm){
+  const n=k.c.length,raw=new Array(n);
+  for(let i=0;i<n;i++){
+    const s=Math.max(0,i-len+1);let hi=-Infinity,lo=Infinity;
+    for(let j=s;j<=i;j++){if(k.h[j]>hi)hi=k.h[j];if(k.l[j]<lo)lo=k.l[j];}
+    raw[i]=hi===lo?50:(k.c[i]-lo)/(hi-lo)*100;
+  }
+  const K=sma(raw,kSm);return{k:K,d:sma(K,dSm)};
+}
+/* đỉnh đáy: cho phép bằng ở bên trái, chặt tay bên phải */
+function swings(k,L=3,R=3){
+  const hi=[],lo=[];
+  for(let i=L;i<k.c.length-R;i++){
+    let ih=true,il=true;
+    for(let j=i-L;j<i;j++){if(k.h[j]>k.h[i])ih=false;if(k.l[j]<k.l[i])il=false;}
+    for(let j=i+1;j<=i+R;j++){if(k.h[j]>=k.h[i])ih=false;if(k.l[j]<=k.l[i])il=false;}
+    if(ih)hi.push(i);if(il)lo.push(i);
+  }return{hi,lo};
+}
+const fmt=p=>p>=1000?p.toLocaleString('vi-VN',{maximumFractionDigits:0}):p.toFixed(2);
+function stepFor(rg){const raw=rg/5,mag=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/mag;
+  return (n<1.5?1:n<3.5?2:n<7.5?5:10)*mag;}
+const tlabel=ms=>{const d=new Date(ms),p2=n=>String(n).padStart(2,'0');
+  return p2(d.getDate())+'/'+p2(d.getMonth()+1);};
+
+/* ----- vẽ ----- */
+function veGia(cv,k,e21,e200){
+  const N=k.c.length,dpr=window.devicePixelRatio||1;
+  const W=cv.clientWidth||340,HH=Math.round(W*0.68);
+  cv.width=W*dpr;cv.height=HH*dpr;
+  const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+  const padR=66,padL=4,padT=8,padB=16,volH=Math.round(HH*.11),gap=5;
+  const pH=HH-volH-gap-padT-padB;
+  /* thang giá phải chứa cả nến lẫn mức kẻ */
+  let lo=Math.min(...k.l),hi=Math.max(...k.h);
+  [...KE.map(z=>z.g),VAO].forEach(g=>{if(g<lo)lo=g;if(g>hi)hi=g;});
+  const dem=(hi-lo)*0.03;lo-=dem;hi+=dem;
+  const rg=(hi-lo)||1;
+  const iw=(W-padL-padR)/N,px=i=>padL+(i+.5)*iw,py=p=>padT+(hi-p)/rg*pH;
+  const bw=Math.max(1,iw*.6);
+  x.fillStyle='#131A21';x.fillRect(0,0,W,HH);
+  const st=stepFor(rg);
+  x.font='9.5px -apple-system,sans-serif';x.textBaseline='middle';
+  for(let p=Math.ceil(lo/st)*st;p<=hi;p+=st){
+    const y=py(p);if(y<padT||y>padT+pH)continue;
+    x.strokeStyle='#1E2732';x.lineWidth=1;x.beginPath();x.moveTo(padL,y);x.lineTo(W-padR,y);x.stroke();
+    x.fillStyle='#5C6773';x.fillText(fmt(p),W-padR+5,y);
+  }
+  const tStep=Math.max(1,Math.round(N/5));x.textAlign='center';
+  for(let i=N-1;i>=0;i-=tStep){
+    const xx=px(i);x.strokeStyle='#1A222C';x.beginPath();x.moveTo(xx,padT);x.lineTo(xx,padT+pH+gap+volH);x.stroke();
+    x.fillStyle='#4A5561';x.fillText(tlabel(k.t[i]),xx,HH-6);
+  }
+  x.textAlign='left';
+  /* EMA */
+  const duong=(arr,col,wd)=>{x.strokeStyle=col;x.lineWidth=wd;x.globalAlpha=.9;x.beginPath();
+    arr.forEach((v,i)=>{const yy=py(v);i?x.lineTo(px(i),yy):x.moveTo(px(i),yy);});x.stroke();x.globalAlpha=1;};
+  duong(e21,'#4FB8D6',1.1);duong(e200,'#E5A03C',1.4);
+  /* nến */
+  for(let i=0;i<N;i++){
+    const up=k.c[i]>=k.o[i],col=up?'#2FBE8C':'#E45A50';
+    x.strokeStyle=col;x.fillStyle=col;x.lineWidth=1;
+    x.beginPath();x.moveTo(Math.round(px(i))+.5,py(k.h[i]));x.lineTo(Math.round(px(i))+.5,py(k.l[i]));x.stroke();
+    const yt=py(Math.max(k.o[i],k.c[i])),yb=py(Math.min(k.o[i],k.c[i]));
+    x.fillRect(px(i)-bw/2,yt,bw,Math.max(1,yb-yt));
+  }
+  /* volume */
+  const vTop=padT+pH+gap,vMax=Math.max(...k.v)||1;
+  for(let i=0;i<N;i++){
+    x.fillStyle=k.c[i]>=k.o[i]?'rgba(47,190,140,.4)':'rgba(228,90,80,.4)';
+    const bh=k.v[i]/vMax*volH;x.fillRect(px(i)-bw/2,vTop+volH-bh,bw,bh);
+  }
+  /* mức họ kẻ */
+  x.setLineDash([6,4]);x.lineWidth=1.2;
+  KE.forEach(L=>{
+    const y=py(L.g);x.strokeStyle='#C77DD6';x.globalAlpha=.75;
+    x.beginPath();x.moveTo(padL,y);x.lineTo(W-padR,y);x.stroke();x.globalAlpha=1;
+    x.fillStyle='#C77DD6';x.font='9px -apple-system,sans-serif';x.fillText(fmt(L.g),W-padR+5,y);
+  });
+  /* giá vào lệnh */
+  const yv=py(VAO);x.strokeStyle='#E45A50';x.globalAlpha=.9;
+  x.beginPath();x.moveTo(padL,yv);x.lineTo(W-padR,yv);x.stroke();x.globalAlpha=1;
+  x.setLineDash([]);
+  x.fillStyle='#E45A50';x.font='600 9.5px -apple-system,sans-serif';
+  x.fillText('SHORT',padL+4,yv-7);
+  /* giá hiện tại */
+  const yc=py(k.c[N-1]);
+  x.fillStyle='#E3E8ED';x.fillRect(W-padR+2,yc-7,padR-4,14);
+  x.fillStyle='#0E1318';x.font='600 9.5px -apple-system,sans-serif';
+  x.fillText(fmt(k.c[N-1]),W-padR+5,yc);
+}
+function veStoch(cv,k){
+  const A=stoch(k,32,13,5),B=stoch(k,10,5,5),N=k.c.length;
+  const dpr=window.devicePixelRatio||1;
+  const W=cv.clientWidth||340,HH=Math.round(W*0.26);
+  cv.width=W*dpr;cv.height=HH*dpr;
+  const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+  const padR=66,padL=4,padT=6,padB=6,pH=HH-padT-padB;
+  const iw=(W-padL-padR)/N,px=i=>padL+(i+.5)*iw,py=v=>padT+(100-v)/100*pH;
+  x.fillStyle='#131A21';x.fillRect(0,0,W,HH);
+  x.font='9px -apple-system,sans-serif';x.textBaseline='middle';
+  [[80,'#E45A50'],[50,'#242E39'],[20,'#2FBE8C']].forEach(([v,col])=>{
+    const y=py(v);x.strokeStyle=col;x.globalAlpha=v===50?1:.35;x.lineWidth=1;
+    x.setLineDash(v===50?[]:[4,3]);x.beginPath();x.moveTo(padL,y);x.lineTo(W-padR,y);x.stroke();
+    x.setLineDash([]);x.globalAlpha=1;
+    if(v!==50){x.fillStyle=col;x.fillText(String(v),W-padR+5,y);}
+  });
+  const ve=(arr,col,wd,al)=>{x.strokeStyle=col;x.lineWidth=wd;x.globalAlpha=al;x.beginPath();
+    let on=false;
+    for(let i=0;i<N;i++){const v=arr[i];if(!Number.isFinite(v))continue;
+      const yy=py(v);on?x.lineTo(px(i),yy):(x.moveTo(px(i),yy),on=true);}
+    x.stroke();x.globalAlpha=1;};
+  ve(A.d,'#E8C44A',1,.5);ve(A.k,'#E8C44A',1.5,1);
+  ve(B.d,'#E45A50',1,.5);ve(B.k,'#E45A50',1.5,1);
+  return{a:A.k[N-1],b:B.k[N-1]};
+}
+
+/* ----- đo ----- */
+function do_(k){
+  const sw=swings(k,3,3);
+  const dinh=sw.hi.map(i=>k.h[i]),day=sw.lo.map(i=>k.l[i]);
+  const diem=[...dinh,...day];
+  /* cú sập lớn nhất trong cửa sổ: đỉnh cao nhất rồi tới đáy thấp nhất SAU nó */
+  let iH=0;for(let i=0;i<k.h.length;i++)if(k.h[i]>k.h[iH])iH=i;
+  let iL=iH;for(let i=iH;i<k.l.length;i++)if(k.l[i]<k.l[iL])iL=i;
+  const H=k.h[iH],L=k.l[iL],R=H-L;
+  const TY=[0.236,0.382,0.5,0.618,0.786];
+  const rows=KE.map(Z=>{
+    const cham=k.c.reduce((n,_,i)=>
+      n+((k.l[i]<=Z.g*1.003&&k.h[i]>=Z.g*0.997)?1:0),0);
+    let gan=null,gd=Infinity;
+    diem.forEach(p=>{const d=Math.abs(p-Z.g)/Z.g*100;if(d<gd){gd=d;gan=p;}});
+    let fib=null,fd=Infinity;
+    if(R>0)TY.forEach(r=>{const lv=L+r*R,d=Math.abs(lv-Z.g)/Z.g*100;
+      if(d<fd){fd=d;fib=r;}});
+    return{Z,cham,gan,gd,fib,fd};
+  });
+  return{rows,H,L,iH,iL,R};
+}
+
+/* ----- chạy ----- */
+(async()=>{
+  try{
+    const r=await fetch('https://www.okx.com/api/v5/market/candles?instId=BTC-USDT-SWAP&bar=4H&limit=200');
+    const j=await r.json();
+    if(j.code!=='0')throw new Error(j.msg||'OKX trả lỗi');
+    const d=(j.data||[]).slice().reverse()
+      .map(z=>({t:+z[0],o:+z[1],h:+z[2],l:+z[3],c:+z[4],v:+z[5]}))
+      .filter(z=>[z.o,z.h,z.l,z.c].every(n=>Number.isFinite(n)&&n>0));
+    if(d.length<60)throw new Error('Không đủ nến dùng được');
+    const k={t:d.map(z=>z.t),o:d.map(z=>z.o),h:d.map(z=>z.h),
+             l:d.map(z=>z.l),c:d.map(z=>z.c),v:d.map(z=>z.v)};
+    const e21=ema(k.c,21),e200=ema(k.c,200);
+    const gia=k.c[k.c.length-1];
+    const e2=e200[e200.length-1];
+
+    $('#sub').textContent=`BTC ${fmt(gia)} · ${k.c.length} nến H4 từ OKX · `+
+      new Date().toLocaleTimeString('vi-VN');
+
+    veGia($('#gia'),k,e21,e200);
+    const s=veStoch($('#st'),k);
+
+    const lai=(VAO-gia)/VAO*100;
+    $('#ghi').innerHTML=
+      `Short từ <b class="n">${fmt(VAO)}</b> tới <b class="n">${fmt(gia)}</b> là `+
+      `<b class="${lai>0?'good':'bad'}">${lai>0?'+':''}${lai.toFixed(2)}%</b> biên độ, `+
+      `tức <b class="${lai>0?'good':'bad'}">${lai>0?'+':''}${(lai*20).toFixed(0)}%</b> trên vốn ký quỹ ở đòn bẩy 20x. `+
+      `Còn <b class="n">${((gia-45132.57)/gia*100).toFixed(2)}%</b> nữa mới tới 45.132. `+
+      `Stoch vàng <b class="n">${Number.isFinite(s.a)?s.a.toFixed(1):'—'}</b>, `+
+      `Stoch đỏ <b class="n">${Number.isFinite(s.b)?s.b.toFixed(1):'—'}</b>.`;
+
+    const gap=Math.abs(e2-E200NHAN)/E200NHAN*100;
+    $('#e200gap').innerHTML=`<span class="${gap<4?'good':'mid'}">${gap.toFixed(1)}%</span>`;
+
+    const m=do_(k);
+    $('#dobang').querySelector('tbody').innerHTML=m.rows.map(x=>{
+      const c1=x.cham>=4?'good':x.cham>=2?'mid':'bad';
+      const c2=x.gd<0.4?'good':x.gd<1?'mid':'bad';
+      const c3=x.fd<0.5?'good':x.fd<1.5?'mid':'bad';
+      return `<tr><td><b class="n">${x.Z.ten}</b></td>`+
+        `<td class="${c1}">${x.cham} lần</td>`+
+        `<td class="${c2}">${x.gan?fmt(x.gan):'—'}<br><span class="note">lệch ${x.gd.toFixed(2)}%</span></td>`+
+        `<td class="${c3}">${x.fib?(x.fib*100).toFixed(1)+'%':'—'}<br><span class="note">lệch ${x.fd.toFixed(2)}%</span></td></tr>`;
+    }).join('');
+    $('#fibmo').innerHTML=
+      `Fib đo trên cú sập lớn nhất trong cửa sổ này: đỉnh <b class="n">${fmt(m.H)}</b> xuống đáy `+
+      `<b class="n">${fmt(m.L)}</b>, biên độ <b class="n">${fmt(m.R)}</b> điểm. `+
+      `“Số lần chạm” đếm số nến H4 có bóng phủ qua mức đó trong phạm vi 0,3%. `+
+      `Lệch dưới 0,5% coi như trùng; trên 1,5% thì mức đó <b>không</b> sinh ra từ công cụ đang xét.`;
+  }catch(e){
+    $('#sub').textContent='Không tải được nến';
+    $('#gia').insertAdjacentHTML('beforebegin',
+      `<div class="err">Không gọi được OKX: ${e.message}.<br>
+       Mở trang này bằng trình duyệt thường (Safari, Chrome) trên máy bạn thì mới lấy được dữ liệu —
+       một số khung xem nhúng chặn gọi ra sàn. Phần giải thích bên dưới vẫn đọc được bình thường.</div>`);
+    $('#gia').remove();$('#st').remove();
+  }
+})();
+</script>
+</body>
+</html>
