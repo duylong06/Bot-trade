@@ -32,14 +32,26 @@ cd test && node nen.cjs
 Chạy Chromium thật với dữ liệu OKX giả lập. Xem `test/README.md` — trong đó ghi lại các lỗi đã
 bắt được và cách chống, vì ba trong số đó vẫn còn nguyên trong code hôm nay.
 
-## Bot thông báo Kèo Pro
+## Không còn thông báo nào
 
-`bot/keo.mjs` vẫn chạy, quét **BTC, ETH, SOL, BNB** trên **M30, H1, H4** bằng `core/keopro.js`
-và đẩy kèo hạng **A+** / **A** về iPhone. Phần này độc lập với app. Muốn tắt thì gỡ lịch trong
-`.github/workflows/keo.yml`.
+Từ **12/12/2026 cả hai bot đều nghỉ**, không có gì bắn tin về iPhone nữa.
 
-`bot/moc.mjs` (canh đường tự kẻ) **đã nghỉ** từ 06/12/2026 cùng lúc app bỏ phần mốc. Code còn
-nguyên, chỉ gỡ lịch.
+| Bot | Việc của nó | Nghỉ từ |
+| --- | --- | --- |
+| `bot/keo.mjs` | quét BTC, ETH, SOL, BNB trên M30/H1/H4 bằng `core/keopro.js`, đẩy kèo A+ và A | 12/12/2026 |
+| `bot/moc.mjs` | canh đường trendline tự kẻ trong app | 06/12/2026 |
+
+Code của cả hai **còn nguyên**, chỉ gỡ lịch trong `.github/workflows/`. Muốn chạy lại: vào tab
+Actions bấm **Run workflow**, hoặc trả lại khối `schedule` đã chú thích sẵn ở đầu file workflow.
+
+App (`index.html`) đã sạch mã thông báo từ 06/12 và tự gỡ service worker cũ mỗi lần mở, nên
+không cần làm gì trên điện thoại.
+
+## Trang phụ
+
+`keo.html` — mổ xẻ cách một kênh tín hiệu kẻ mức cho kèo short BTC. Tải nến H4 thật từ OKX,
+vẽ EMA 21 / EMA 200 / hai đường Stoch, rồi đo xem mỗi mức họ kẻ đứng trên đỉnh đáy thật hay
+trên một tỷ lệ Fibonacci. Không liên quan tới app chính.
 
 ## Khoá
 

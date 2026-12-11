@@ -7,7 +7,11 @@
 # Lịch chỉ còn việc khởi động lại job khi nó hết hạn: nhóm concurrency giữ đúng một lượt chờ,
 # nên job vừa hết là lượt chờ chạy tiếp, gần như không có khoảng trống.
 # Repo công khai nên Actions không tính phút.
-name: Kèo Pro — thông báo
+#
+# ĐÃ NGHỈ từ 12/12/2026: bạn bảo bỏ thông báo. Đây là thứ duy nhất còn bắn tin về
+# iPhone — app đã sạch mã thông báo từ 06/12. Chỉ gỡ lịch, code giữ nguyên; muốn
+# chạy lại thì vào tab Actions bấm "Run workflow", hoặc trả lại khối schedule bên dưới.
+name: Kèo Pro — thông báo (đã nghỉ)
 
 on:
   workflow_dispatch:
@@ -23,9 +27,9 @@ on:
         options: ['A+,A', 'A+']
         default: 'A+,A'
 
-  # Chỉ để khởi động lại job khi hết hạn. Đặt dày vì GitHub bỏ phần lớn lượt.
-  schedule:
-    - cron: '*/15 * * * *'
+  # Lịch cũ, gỡ ngày 12/12/2026. Trả lại hai dòng này là bot chạy lại:
+  #   schedule:
+  #     - cron: '*/15 * * * *'
 
 # Đúng một job chạy, đúng một lượt chờ. Lượt chờ cũ bị huỷ — đó là các dòng "cancelled"
 # trong tab Actions, bình thường, không phải lỗi.
